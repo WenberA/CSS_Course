@@ -1,0 +1,38 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#title {
+    color: #fff;
+    background-color: #000;
+    padding: 10px;
+    text-align: center;
+}
+
+#subscribe-button {
+    background-color: red;
+    color: #fff;
+    border: none;
+    padding: 20px 40px;
+    cursor: pointer;
+    font-size: 36px;
+}
+
+#subscribe-button:hover {
+    background-color: #ff0000;
+}
+
+#learn-more-button {
+    background-color: blue;
+    color: #fff;
+    border: none;
+    padding: 20px 40px;
+    cursor: pointer;
+    font-size: 36px;
+}
+
+#learn-more-button:hover {
+    background-color: #0000ff;
+}
