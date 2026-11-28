@@ -1,0 +1,49 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e0e0e0;
+}
+
+.box {
+    width: 400px;
+    height: 300px;
+    /* padding: 23px;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    padding-left: 30px;
+    padding-right: 40px;
+    padding:23px 12px; */
+    padding: 43px 12px 23px 22px;
+    margin:30px;
+    margin:45px 23px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    margin-left: 30px;
+    margin-right: 40px;
+    margin:10px 20px 30px 40px;
+    margin:23px auto;
+    /* border-width: 10px;
+    border-style: solid;
+    border-color: rgb(47, 255, 0); */
+    border: 6px solid rgb(47, 255, 0);
+    border-radius: 12px;
+    background-color: rgb(208, 141, 141);
+    background-image:url("./wenber_valley.png");
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+}
+
+
+.hero-content {
+    height: 100vh;
+    background-image:url("./wenber_valley.png");
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+}
