@@ -1,0 +1,22 @@
+body {
+    background-color: gold;
+}
+
+h1 {
+    color: blue;
+    font-size: 67px;
+}
+
+p {
+    color: gray;
+    font-size: 24px;
+}
+
+button {
+    background-color: green;
+    color: white;
+    font-size: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}

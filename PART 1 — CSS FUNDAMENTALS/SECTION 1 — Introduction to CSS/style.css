@@ -1,0 +1,19 @@
+h1 {
+    color: blue;
+
+}
+
+p {
+    color: gray;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 12px 24px;
+}
+
+input {
+    color:yellow;
+    
+}

@@ -1,0 +1,49 @@
+h1 {
+    color: red;
+    font-size: 64px;
+
+}
+
+p {
+    color: black;
+    font-size: 32px;
+}
+
+p {
+    color: blue;
+    font-size: 24px;
+}
+
+
+
+
+button {
+    font-size: 24px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    font-size: 44px;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 10px;
+
+}
+
+#btn-get {
+    background-color: yellow;
+    color: black;
+}
+
+.btn-le {
+    background-color: green;
+    color: white;
+}
+
+#btn-subscribe {
+    background-color: red;
+    color: white;
+}
+
