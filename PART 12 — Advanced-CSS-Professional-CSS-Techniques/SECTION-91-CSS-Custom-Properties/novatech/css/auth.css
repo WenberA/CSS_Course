@@ -1,0 +1,607 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ===================================================================
+   1. ROOT COLORS (design tokens)
+   =================================================================== */
+:root {
+  /* Surfaces */
+  --auth-white: #fff;
+  --auth-surface: #f9fcff;            /* inputs + social buttons */
+  --auth-surface-hover: #eef5ff;      /* social button hover */
+  --auth-overlay-dark: #02194d;       /* right panel base color */
+
+  /* Text */
+  --auth-text-primary: #071a46;       /* headings, brand, input text */
+  --auth-text-label: #233a63;         /* labels, social button text */
+  --auth-text-body: #3d5c8f;          /* remember-me, terms links */
+  --auth-text-muted: #5573ae;         /* subtext, footer note */
+  --auth-text-soft: #8497c2;          /* hints, terms text */
+  --auth-text-placeholder: #9bacce;   /* placeholders, field icons */
+  --auth-text-divider: #9bb0d6;       /* divider label */
+
+  /* Brand blues */
+  --auth-link: #0864ff;               /* links */
+  --auth-primary: #126cff;            /* focus ring, checkbox accent */
+  --auth-primary-ring: rgba(18, 108, 255, .12);
+  --color-blue-deep: #1264ea;
+
+  /* Borders & lines */
+  --auth-border: #dfe9f9;             /* input border */
+  --auth-border-social: #e2ecfa;      /* social button border */
+  --auth-border-social-hover: #bcd6fb;
+  --auth-line: #e6eefb;               /* divider lines, strength bars */
+
+  /* Right panel (on dark background) */
+  --auth-on-dark: #fff;
+  --auth-on-dark-text: #cfdcf9;       /* paragraph text */
+  --auth-on-dark-muted: #b9c9ec;      /* small captions */
+  --auth-on-dark-icon: #7fc4ff;       /* point icons */
+  --auth-glass-bg: rgba(255, 255, 255, .06);
+  --auth-glass-border: rgba(255, 255, 255, .14);
+  --auth-glass-icon-bg: rgba(255, 255, 255, .12);
+  --auth-glass-line: rgba(255, 255, 255, .18);
+
+  /* Accent gradient (title highlight) */
+  --auth-accent-start: #0ab4ff;
+  --auth-accent-end: #ffca22;
+
+  /* Hero overlay gradient stops */
+  --auth-overlay-1: rgba(2, 15, 48, .9);
+  --auth-overlay-2: rgba(3, 22, 64, .82);
+  --auth-overlay-3: rgba(5, 45, 120, .55);
+  --auth-overlay-4: rgba(8, 70, 170, .35);
+}
+
+
+/* ===================================================================
+   2. COMMON STYLES (page + layout shell)
+   =================================================================== */
+
+/* Page body */
+.auth-body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+
+
+button {
+    background: #126cff;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    padding: 13px 22px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align:-0.14em;
+}
+
+/* "Next Gen Platform" badge */
+.landing-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .04);
+    border-radius: 24px;
+    padding: 6px 16px 6px 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.landing-pill .icon {
+    color: #38a0ff;
+}
+
+.pill-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--color-blue-deep);
+}
+
+.pill-icon .icon {
+    color: var(--color-white);
+    font-size: 13px;
+}
+
+
+/* Two-column shell: form (left) + visual (right) */
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) 1fr;
+}
+
+/* ===================================================================
+   3. LEFT COLUMN — FORM SIDE
+   =================================================================== */
+.auth-left {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 56px 48px;
+  background: var(--auth-white);
+}
+
+
+.auth-left-inner {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+}
+
+/* ---------- 3.1 Brand / logo ---------- */
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--auth-text-primary);
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 56px;
+}
+
+
+.auth-brand img {
+  width: 30px;
+  height: 25px;
+  object-fit: contain;
+  display: block;
+}
+
+.auth-brand span {
+  color: var(--auth-text-primary);
+  font-weight: bold;
+  font-size: 24px;
+}
+
+
+
+/* ---------- 3.2 Heading & subtext ---------- */
+.auth-heading {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -.7px;
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: var(--auth-text-primary);
+}
+
+
+.auth-subtext {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--auth-text-muted);
+  margin: 0 0 30px;
+}
+
+.auth-subtext a {
+  color: var(--auth-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-subtext a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 3.3 Social login buttons ---------- */
+.social-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--auth-border-social);
+  background: var(--auth-surface);
+  color: var(--auth-text-label);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.social-btn:hover {
+  background: var(--auth-surface-hover);
+  border-color: var(--auth-border-social-hover);
+}
+
+
+
+.social-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+
+/* ---------- 3.4 "or continue with email" divider ---------- */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+  color: var(--auth-text-divider);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.auth-divider:before,
+.auth-divider:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--auth-line);
+}
+
+
+/* ---------- 3.5 Form & input fields ---------- */
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--auth-text-label);
+}
+
+.field-control {
+  position: relative;
+}
+
+.field-control input {
+  width: 100%;
+  height: 46px;
+  border-radius: 11px;
+  border: 1px solid var(--auth-border);
+  background: var(--auth-surface);
+  padding: 0 44px 0 15px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--auth-text-primary);
+  transition: border-color .15s ease, background .15s ease,box-shadow .15s ease;
+}
+
+.field-control input::placeholder {
+  color: var(--auth-text-placeholder);
+}
+
+.field-control input:focus {
+  outline: none;
+  border-color: var(--auth-primary);
+  background: var(--auth-white);
+  box-shadow: 0 0 0 3px var(--auth-primary-ring);
+}
+
+
+/* Icon inside input (right side) */
+.field-icon {
+  position: absolute;
+  right: 15px;
+  top: 23px;
+  color: var(--auth-text-placeholder);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+
+/* Clickable icon (show / hide password) */
+.field-icon.toggle {
+  pointer-events: auto;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--auth-text-placeholder);
+}
+
+.field-icon.toggle:hover {
+  color: var(--auth-text-muted);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--auth-text-soft);
+  margin: 0;
+}
+
+/* ---------- 3.6 Remember me / forgot password row ---------- */
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--auth-text-body);
+  cursor: pointer;
+  user-select: none;
+}
+.remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--auth-primary);
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: var(--auth-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 3.8 Password strength meter (signup) ---------- */
+.password-strength {
+  display: flex;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.password-strength i {
+  height: 4px;
+  flex: 1;
+  border-radius: 3px;
+  background: var(--auth-line);
+  font-style: normal;
+}
+
+
+/* ---------- 3.9 Terms text (signup) ---------- */
+.terms-text {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--auth-text-soft);
+  margin: 2px 0 0;
+}
+
+.terms-text a {
+  color: var(--auth-text-body);
+  text-decoration: underline;
+}
+
+
+/* ---------- 3.7 Submit button ---------- */
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  margin-top: 4px;
+  font-family: inherit;
+
+}
+
+/* ---------- 3.10 Footer note ---------- */
+.auth-footer-note {
+  margin-top: 32px;
+  font-size: 12.5px;
+  color: var(--auth-text-muted);
+  text-align: center;
+}
+
+.auth-footer-note a {
+  color: var(--auth-link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-footer-note a:hover {
+  text-decoration: underline;
+}
+
+
+
+
+/* ===================================================================
+   4. RIGHT COLUMN — VISUAL SIDE
+   =================================================================== */
+
+/* ---------- 4.1 Background & overlay ---------- */
+
+
+
+.auth-right {
+  position: relative;
+  overflow: hidden;
+  background: var(--auth-overlay-dark) url('../assets/hero-final.png') 68% center/cover no-repeat; 
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff; 
+}
+
+
+
+.auth-right:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    var(--auth-overlay-1) 0%,
+    var(--auth-overlay-2) 38%,
+    var(--auth-overlay-3) 75%,
+    var(--auth-overlay-4) 100%
+  );
+}
+.auth-right-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 52px 52px 46px;
+  color: var(--auth-on-dark);
+}
+
+/* ---------- 4.2 Top content (pill, title, text) ---------- */
+.auth-right-top .landing-pill {
+  margin-bottom: 26px;
+}
+
+
+.auth-right-top h2 {
+  font-size: 34px;
+  line-height: 1.18;
+  letter-spacing: -1px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  max-width: 420px;
+}
+
+.auth-right-top h2 .accent {
+  background: linear-gradient(90deg, var(--auth-accent-start), var(--auth-accent-end));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.auth-right-top p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--auth-on-dark-text);
+  max-width: 380px;
+  margin: 0;
+}
+
+/* ---------- 4.3 Feature points ---------- */
+.auth-points {
+  display: grid;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.auth-point {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--auth-glass-bg);
+  border: 1px solid var(--auth-glass-border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  backdrop-filter: blur(2px);
+}
+
+.auth-point i {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--auth-glass-icon-bg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--auth-on-dark-icon);
+}
+
+.auth-point b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.auth-point span {
+  display: block;
+  font-size: 11px;
+  color: var(--auth-on-dark-muted);
+  margin-top: 1px;
+}
+
+
+/* ---------- 4.4 Bottom metrics ---------- */
+.auth-right-bottom {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+
+.auth-metric b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+
+.auth-metric span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--auth-on-dark-muted);
+  margin-top: 2px;
+}
+.auth-metric-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--auth-glass-line);
+}
+
+
+
+/* ===================================================================
+   5. RESPONSIVE
+   =================================================================== */
+
+/* Tablet & below: single column, hide visual side */
+@media (max-width: 980px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-right {
+    display: none;
+  }
+  .auth-left {
+    padding: 32px 24px 40px;
+  }
+}
+
+/* Small phones: stack social buttons */
+@media (max-width: 420px) {
+  .social-row {
+    grid-template-columns: 1fr;
+  }
+}
