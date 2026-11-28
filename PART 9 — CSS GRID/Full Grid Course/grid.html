@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Grid — Fundamentals to Advanced</title>
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef1f6;
+    padding: 40px;
+  }
+
+  h1 { margin-bottom: 4px; }
+  h2 { margin-top: 55px; }
+  h3 { margin: 0 0 4px; color: #1d7874; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  p.note {
+    color: #4a5568;
+    font-size: 14px;
+    max-width: 640px;
+    margin: 4px 0 14px;
+  }
+
+  .grid {
+    display: grid;
+    gap: 12px;
+    border: 2px dashed #b7c1d4;
+    border-radius: 8px;
+    background: #fff;
+    padding: 16px;
+  }
+
+  .cell {
+    background: #1d7874;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 16px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cell:nth-child(2n) { background: #e8a33d; color: #3a2a08; }
+  .cell:nth-child(3n) { background: #6b7c9a; }
+
+
+  /* ============================================================
+     PART 1: FUNDAMENTALS
+     ============================================================ */
+
+
+  /* --- 1. Turning it on --- */
+  .demo-01 {
+    grid-template-columns: 100px 100px 100px;
+    /* three columns, each fixed at 100px wide.
+       rows are NOT defined, so they auto-size to fit content. */
+  }
+
+
+  /* --- 2. fr units --- */
+  .demo-02 {
+    grid-template-columns: 1fr 1fr 1fr;
+    /* fr = "fraction of remaining space" in the container.
+       1fr 1fr 1fr splits the space into 3 equal columns.
+       unlike %, fr accounts for gaps automatically. */
+  }
+
+  .demo-02b {
+    grid-template-columns: 2fr 1fr 1fr;
+    /* mixed ratios: first column gets double the share */
+  }
+
+
+  /* --- 3. repeat() --- */
+  .demo-03 {
+    grid-template-columns: repeat(4, 1fr);
+    /* shorthand for: 1fr 1fr 1fr 1fr */
+  }
+
+
+  /* --- 4. rows --- */
+  .demo-04 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 80px 120px;
+    /* row 1 is 80px tall, row 2 is 120px tall.
+       if you have more items than defined rows, extra rows
+       are created automatically (see "implicit grid" below) */
+  }
+
+
+  /* --- 5. gap --- */
+  .demo-05 {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 8px;
+    column-gap: 24px;
+    /* gap: 8px 24px; would do the same thing in shorthand */
+  }
+
+
+
+  /* ============================================================
+     PART 2: PLACEMENT & SPANNING
+     ============================================================ */
+
+
+  /* --- 6. spanning columns --- */
+  .demo-06 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .demo-06 .span2 {
+    grid-column: span 2;
+    /* this item occupies 2 column tracks instead of 1 */
+  }
+
+
+  /* --- 7. spanning rows --- */
+  .demo-07 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 60px;
+  }
+  .demo-07 .tall {
+    grid-row: span 2;
+    /* occupies 2 row tracks — item stretches down over the next row */
+  }
+
+
+  /* --- 8. placing by line number --- */
+  .demo-08 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 60px);
+  }
+  .demo-08 .placed {
+    /* grid lines are numbered starting at 1, including the outer edges.
+       a 4-column grid has 5 vertical lines: 1 2 3 4 5 */
+    grid-column: 2 / 4;   /* start at line 2, end at line 4 (spans 2 cols) */
+    grid-row: 1 / 3;      /* start at line 1, end at line 3 (spans 2 rows) */
+  }
+
+
+
+  /* ============================================================
+     PART 3: NAMED AREAS (the readable way to lay out a page)
+     ============================================================ */
+
+
+  /* --- 9. grid-template-areas --- */
+  .demo-09 {
+    grid-template-columns: 160px 1fr;
+    grid-template-rows: 60px 1fr 50px;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    min-height: 260px;
+  }
+  /* each cell below is assigned to a named area with grid-area.
+     the string layout above IS a visual map of the page. */
+  .demo-09 .header  { grid-area: header;  background:#1d7874; }
+  .demo-09 .sidebar { grid-area: sidebar; background:#6b7c9a; }
+  .demo-09 .main    { grid-area: main;    background:#e8a33d; color:#3a2a08; }
+  .demo-09 .footer  { grid-area: footer;  background:#1d7874; }
+
+
+
+  /* ============================================================
+     PART 4: ALIGNMENT
+     ============================================================ */
+
+
+  /* --- 10. justify-items / align-items (aligns content INSIDE each cell) --- */
+  .demo-10 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 100px;
+    justify-items: center;   /* horizontal, per cell */
+    align-items: center;     /* vertical, per cell */
+  }
+  .demo-10 .cell { width: 50px; height: 50px; padding: 0; }
+
+
+  /* --- 11. place-items shorthand --- */
+  .demo-11 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 100px;
+    place-items: center;
+    /* place-items: align-items justify-items;  — one line instead of two */
+  }
+  .demo-11 .cell { width: 50px; height: 50px; padding: 0; }
+
+
+  /* --- 12. justify-content / align-content (aligns the WHOLE grid
+              inside its container, when the grid is smaller than
+              the container) --- */
+  .demo-12 {
+    grid-template-columns: repeat(3, 80px);
+    justify-content: center;
+    /* the 3 columns only add up to 240px, but the container is wider,
+       so this centers the entire block of columns horizontally */
+  }
+
+
+
+  /* ============================================================
+     PART 5: RESPONSIVE GRIDS
+     ============================================================ */
+
+
+  /* --- 13. auto-fill vs auto-fit --- */
+  .demo-13a {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    /* auto-fill: fits as many tracks as possible, KEEPING empty
+       leftover tracks (invisible) if there aren't enough items —
+       items stay their minmax size, don't stretch to fill gaps */
+  }
+
+  .demo-13b {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    /* auto-fit: same, but COLLAPSES empty tracks, so existing
+       items stretch to fill the leftover space instead.
+       this is the one you want for "responsive card grids".
+       resize your browser window to see both react. */
+  }
+
+
+  /* --- 14. minmax() --- */
+  .demo-14 {
+    grid-template-columns: minmax(150px, 1fr) minmax(100px, 200px);
+    /* column 1: at least 150px, grows to fill remaining space
+       column 2: between 100px and 200px, never smaller or bigger */
+  }
+
+
+
+  /* ============================================================
+     PART 6: ADVANCED
+     ============================================================ */
+
+
+  /* --- 15. implicit grid + grid-auto-flow --- */
+  .demo-15 {
+    grid-template-columns: repeat(3, 1fr);
+    /* only 3 columns are EXPLICITLY defined. with 7 items, grid
+       creates extra ("implicit") rows automatically to fit the rest. */
+    grid-auto-rows: 60px;
+    /* controls the height of those auto-created implicit rows */
+  }
+
+  .demo-15b {
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(2, 60px);
+    grid-auto-flow: column;
+    grid-auto-columns: 60px;
+    /* default auto-flow is "row" (fills row by row).
+       "column" fills column by column instead — extra implicit
+       columns are created using grid-auto-columns for their width. */
+  }
+
+
+  /* --- 16. dense packing --- */
+  .demo-16 {
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 60px;
+    grid-auto-flow: row dense;
+    /* "dense" back-fills earlier empty gaps left by spanning items,
+       instead of always placing new items strictly in source order.
+       can visually reorder items — use carefully, it can hurt
+       keyboard/reading order. */
+  }
+  .demo-16 .big { grid-column: span 2; grid-row: span 2; }
+
+
+  /* --- 17. named grid lines --- */
+  .demo-17 {
+    grid-template-columns:
+      [full-start] 20px
+      [content-start] 1fr
+      [content-end] 20px
+      [full-end];
+    /* instead of numbers, you can name specific lines and place
+       items against those names — handy on complex layouts */
+  }
+  .demo-17 .content {
+    grid-column: content-start / content-end;
+    background:#e8a33d;
+    color:#3a2a08;
+    padding:12px;
+  }
+
+
+  /* --- 18. nested grid --- */
+  .demo-18 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .demo-18 .nested {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    /* a grid item can ALSO be a grid container.
+       its own children lay out independently inside it. */
+  }
+
+
+  /* --- 19. subgrid (modern browsers only) --- */
+  .demo-19 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .demo-19 .sub-parent {
+    grid-column: span 4;
+    display: grid;
+    grid-template-columns: subgrid;
+    /* subgrid: instead of defining new column tracks, this child
+       grid REUSES the parent's column tracks, so nested content
+       lines up with the outer grid. not supported in every older
+       browser — check support before relying on it in production. */
+  }
+
+</style>
+</head>
+px
+%
+em
+rem
+vw
+vh
+vmin
+vmax
+<body>
+
+  <h1>CSS Grid</h1>
+  <p class="note">From the basics of turning grid on, through to responsive and advanced layout techniques. Same pattern throughout: a note explaining the idea, a live demo, and comments in the CSS for the reasoning.</p>
+
+  <h2>Part 1 — Fundamentals</h2>
+
+  <h3>1. Turning it on</h3>
+  <p class="note">display: grid; turns an element into a grid container. grid-template-columns defines how many columns and how wide each is. Rows are left to auto-size.</p>
+  <div class="grid demo-01">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">4</div><div class="cell">5</div><div class="cell">6</div>
+  </div>
+
+  <h3>2. fr units</h3>
+  <p class="note">fr = a fraction of the leftover space. 1fr 1fr 1fr splits evenly; 2fr 1fr 1fr gives the first column double the share.</p>
+  <div class="grid demo-02">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+  </div>
+  <div class="grid demo-02b" style="margin-top:12px;">
+    <div class="cell">2fr</div><div class="cell">1fr</div><div class="cell">1fr</div>
+  </div>
+
+  <h3>3. repeat()</h3>
+  <p class="note">repeat(4, 1fr) is shorthand for writing "1fr" four times.</p>
+  <div class="grid demo-03">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div>
+  </div>
+
+  <h3>4. Rows</h3>
+  <p class="note">grid-template-rows works exactly like columns, but for row height.</p>
+  <div class="grid demo-04">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">4</div><div class="cell">5</div><div class="cell">6</div>
+  </div>
+
+  <h3>5. Gap</h3>
+  <p class="note">row-gap and column-gap (or the gap shorthand) control spacing between tracks — no need for margins on individual cells.</p>
+  <div class="grid demo-05">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">4</div><div class="cell">5</div><div class="cell">6</div>
+  </div>
+
+
+  <h2>Part 2 — Placement & spanning</h2>
+
+  <h3>6. Spanning columns</h3>
+  <p class="note">grid-column: span 2; makes a single item occupy two column tracks.</p>
+  <div class="grid demo-06">
+    <div class="cell span2">spans 2</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+  </div>
+
+  <h3>7. Spanning rows</h3>
+  <p class="note">grid-row: span 2; does the same thing vertically.</p>
+  <div class="grid demo-07">
+    <div class="cell tall">tall</div>
+    <div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">4</div><div class="cell">5</div>
+  </div>
+
+  <h3>8. Placing by line number</h3>
+  <p class="note">Grid lines are numbered starting at 1. grid-column: 2 / 4; places an item starting at line 2 and ending at line 4 — precise placement without relying on source order.</p>
+  <div class="grid demo-08">
+    <div class="cell placed">placed</div>
+  </div>
+
+
+  <h2>Part 3 — Named areas</h2>
+
+  <h3>9. grid-template-areas</h3>
+  <p class="note">Name each region, then draw the layout as a literal string map in CSS. Each cell picks its spot with grid-area. This is the most readable way to build a page layout.</p>
+  <div class="grid demo-09">
+    <div class="cell header">header</div>
+    <div class="cell sidebar">sidebar</div>
+    <div class="cell main">main</div>
+    <div class="cell footer">footer</div>
+  </div>
+
+
+  <h2>Part 4 — Alignment</h2>
+
+  <h3>10. justify-items / align-items</h3>
+  <p class="note">These align content WITHIN each cell — justify-items is horizontal, align-items is vertical.</p>
+  <div class="grid demo-10">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+  </div>
+
+  <h3>11. place-items shorthand</h3>
+  <p class="note">place-items: center; is shorthand for align-items + justify-items in one line.</p>
+  <div class="grid demo-11">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+  </div>
+
+  <h3>12. justify-content / align-content</h3>
+  <p class="note">These align the ENTIRE grid within its container — only visible when the grid's total size is smaller than the container.</p>
+  <div class="grid demo-12">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+  </div>
+
+
+  <h2>Part 5 — Responsive grids</h2>
+
+  <h3>13a. auto-fill</h3>
+  <p class="note">Fits as many column tracks as possible, but keeps empty leftover tracks — items don't stretch to fill the gap. Resize the window to see.</p>
+  <div class="grid demo-13a">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+  </div>
+
+  <h3>13b. auto-fit</h3>
+  <p class="note">Same idea, but collapses empty tracks so existing items stretch to fill the space. The standard choice for "responsive card grid" layouts.</p>
+  <div class="grid demo-13b">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+  </div>
+
+  <h3>14. minmax()</h3>
+  <p class="note">minmax(min, max) sets a floor and ceiling for a track's size — often paired with fr or auto-fit.</p>
+  <div class="grid demo-14">
+    <div class="cell">min 150px</div>
+    <div class="cell">100–200px</div>
+  </div>
+
+
+  <h2>Part 6 — Advanced</h2>
+
+  <h3>15. Implicit grid + grid-auto-rows</h3>
+  <p class="note">Only 3 columns are explicitly defined. With more items than fit, extra ("implicit") rows are generated automatically — grid-auto-rows controls their size.</p>
+  <div class="grid demo-15">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">4</div><div class="cell">5</div><div class="cell">6</div>
+    <div class="cell">7</div>
+  </div>
+
+  <h3>15b. grid-auto-flow: column</h3>
+  <p class="note">Default flow is by row. Switching to "column" fills column-by-column instead, generating implicit columns as needed.</p>
+  <div class="grid demo-15b">
+    <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">4</div><div class="cell">5</div><div class="cell">6</div>
+    <div class="cell">7</div>
+  </div>
+
+  <h3>16. Dense packing</h3>
+  <p class="note">grid-auto-flow: dense; back-fills gaps left by spanning items instead of strictly following source order. Powerful, but can reorder content visually away from its DOM order — use with care for accessibility.</p>
+  <div class="grid demo-16">
+    <div class="cell big">big</div>
+    <div class="cell">2</div><div class="cell">3</div><div class="cell">4</div>
+    <div class="cell">5</div><div class="cell">6</div>
+  </div>
+
+  <h3>17. Named grid lines</h3>
+  <p class="note">Lines can be named instead of numbered, then referenced by name when placing items — useful once layouts get complex.</p>
+  <div class="grid demo-17">
+    <div class="content">content area</div>
+  </div>
+
+  <h3>18. Nested grid</h3>
+  <p class="note">A grid item can itself be a grid container — its children lay out independently, nested inside the outer grid cell.</p>
+  <div class="grid demo-18">
+    <div class="cell nested">
+      <div class="cell" style="background:#6b7c9a;">a</div>
+      <div class="cell" style="background:#6b7c9a;">b</div>
+    </div>
+    <div class="cell">2</div>
+  </div>
+
+  <h3>19. Subgrid</h3>
+  <p class="note">subgrid lets a nested grid reuse its parent's tracks instead of defining new ones, so nested content lines up with the outer grid. Newer browsers only — check support before shipping.</p>
+  <div class="grid demo-19">
+    <div class="sub-parent">
+      <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div>
+    </div>
+  </div>
+
+</body>
+</html>

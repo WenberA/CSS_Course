@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ body {
+    font-family: Arial, sans-serif;
+    background: #eef1f6;
+    padding: 40px;
+  }
+
+  h1 { margin-bottom: 4px; }
+  h2 { margin-top: 55px; }
+  h3 { margin: 0 0 4px; color: #1d7874; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  p.note {
+    color: #4a5568;
+    font-size: 14px;
+    max-width: 640px;
+    margin: 4px 0 14px;
+  }
+
+  .grid {
+    display: grid;
+    gap: 12px;
+    border: 2px dashed #b7c1d4;
+    border-radius: 8px;
+    background: #fff;
+    padding: 16px;
+  }
+
+  .cell {
+    background: #1d7874;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 16px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cell:nth-child(2n) { background: #e8a33d; color: #3a2a08; }
+  .cell:nth-child(3n) { background: #6b7c9a; }
+
+
+.demo-09 {
+    /* 
+    grid-template-columns: 160px 1fr
+    means: 160px wide, 1fr wide
+    (fills the rest of the space)
+     */
+    grid-template-columns: 160px 1fr;
+     
+    /* 
+    grid-template-rows: 60px 1fr 50px
+    means: 60px high, 1fr high
+    (fills the rest of the space)
+    */
+    grid-template-rows: 60px 1fr 50px;
+    grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+    min-height: 260px;
+  
+}
+
+.demo-09 .header  { grid-area: header;  background:#1d7874; }
+.demo-09 .sidebar { grid-area: sidebar; background:#6b7c9a; }
+.demo-09 .main    { grid-area: main;    background:#e8a33d; color:#3a2a08; }
+.demo-09 .footer  { grid-area: footer;  background:#1d7874; }
+
+
+/* ============================================================
+     PART 4: ALIGNMENT
+     ============================================================ */

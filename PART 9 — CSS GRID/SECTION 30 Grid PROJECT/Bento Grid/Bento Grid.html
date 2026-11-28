@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bento Grid — CSS Grid Project</title>
+<link rel="stylesheet" href="Bento Grid.css">
+</head>
+<body>
+
+  <div class="bento">
+
+    <header class="site-header">
+      <div class="logo">Studio Bento</div>
+      <nav>
+        <a href="#">Work</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <!-- big intro tile -->
+    <section class="tile tile--intro">
+      <p class="tag">Welcome</p>
+      <h1>A grid of ideas, boxed neatly together</h1>
+      <p class="body">Every tile here spans a different number of rows and columns on the same underlying grid — that's the whole trick of a bento layout.</p>
+    </section>
+
+    <!-- stat tile -->
+    <section class="tile tile--stat">
+      <span class="stat-number">48</span>
+      <span class="stat-label">projects shipped</span>
+    </section>
+
+    <!-- image / color block tile -->
+    <section class="tile tile--visual tile--teal"></section>
+
+    <!-- quote tile -->
+    <section class="tile tile--quote">
+      <p>“Simple grids, used with intention, beat complex ones used by default.”</p>
+      <span>— studio note</span>
+    </section>
+
+    <!-- tall visual tile -->
+    <section class="tile tile--visual tile--amber tile--tall"></section>
+
+    <!-- list tile -->
+    <section class="tile tile--list">
+      <h3>Services</h3>
+      <ul>
+        <li>Brand identity</li>
+        <li>Web design</li>
+        <li>Grid systems</li>
+        <li>Design audits</li>
+      </ul>
+    </section>
+
+    <!-- small stat tile -->
+    <section class="tile tile--stat tile--stat-alt">
+      <span class="stat-number">12</span>
+      <span class="stat-label">years running</span>
+    </section>
+
+    <!-- wide visual tile -->
+    <section class="tile tile--visual tile--slate tile--wide"></section>
+
+    <!-- CTA tile -->
+    <section class="tile tile--cta">
+      <h3>Start a project</h3>
+      <p>Tell us what you're building — we'll tell you how to grid it.</p>
+      <a class="btn" href="#">Get in touch</a>
+    </section>
+
+    <footer class="site-footer">
+      Built with one CSS Grid container — every tile is placed with grid-column / grid-row spans, no absolute positioning.
+    </footer>
+
+  </div>
+
+</body>
+</html>
