@@ -1,0 +1,168 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.text-box {
+    width: 600px;
+    height: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* 1.color */
+
+h1 {
+    color: rgb(153, 0, 255);
+}
+
+p {
+    color:rgb(40, 7, 226);
+}
+
+/* 2 Font Family */
+
+h1 {
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+p {
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* 3 Font Size */
+
+h1 {
+    font-size: 47px;
+}
+
+p {
+    font-size: 19px;
+}
+
+/* 4 Font Weight */
+/*  100 → Thin
+    300 → Light
+    400 → Regular
+    500 → Medium
+    600 → Semi-bold
+    700 → Bold
+    900 → Black 
+*/
+
+h1 {
+    font-weight:500;
+}
+
+p {
+    font-weight: 700;
+}
+
+/* 5 Font Style */
+
+h1 {
+    font-style: italic;
+}
+
+p {
+    font-style: oblique;
+}
+
+
+
+/* 6 Text Alignment */
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    text-align:right;
+}
+
+p {
+    text-align: center;
+}
+
+/* 7 Text Decoration */
+
+h1 {
+    text-decoration:solid;
+}
+
+p {
+    text-decoration: underline;
+}
+
+/* 8 Text Transform */
+ h1 {
+    text-transform: uppercase;
+ }
+
+ p {
+    text-transform: capitalize;
+ }
+
+
+ /* 9 Text Shadow */
+
+  h1 {
+    text-shadow:12px 12px 12px #d80c0c;
+  }
+
+  p {
+    text-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
+  }
+
+/* 10 Line Height */
+
+p {
+    line-height: 1.5;
+
+}
+
+/* 11 Letter Spacing */
+p{
+    letter-spacing: 1px;
+}
+
+/* 12 Word Spacing */
+
+ p {
+    word-spacing: 2px;
+ }
+
+ /* Text Layout & Overflow */
+
+ /*13 whitespace */
+
+ p {
+    white-space: wrap;
+ }
+
+
