@@ -1,0 +1,23 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   background: #eebd0d;
+}
+
+.container {
+    width: 200px;
+    height: 200px;
+    background: #f46363;
+    border: 1px solid #000;
+    margin: 20px auto;
+    padding: 20px;
+    color: #fff;
+    overflow: scroll;
+
+}
