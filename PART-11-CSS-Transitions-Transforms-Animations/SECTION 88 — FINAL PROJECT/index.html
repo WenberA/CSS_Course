@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merkato — Chairs for everyday rooms</title>
+    <link rel="stylesheet" href="styles.css" />
+
+ 
+</head>
+<body>
+         <!-- ICON SPRITE (Lucide-style SVG icons, defined once, reused with <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  </svg>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Merkato</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+      <label for="menu-toggle" class="menu-button" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#promotion" class="nav-link">Sale</a>
+        <a href="#newsletter" class="nav-link">Newsletter</a>
+      </nav>
+
+      <a href="#products" class="cart" aria-label="Cart, 3 items">
+        <svg class="icon icon-lg"><use href="#i-cart"/></svg>
+        <span class="notification-count">3</span>
+      </a>
+    </div>
+  </header>
+
+   <main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <p class="hero-tag">
+                  <span class="status"></span>
+                 New autumn collection is in stock</p>
+                <h1>Chairs that make a room feel finished.</h1>
+                <p class="hero-text">Solid wood chairs and armchairs, made to last and shipped in a week.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-gold">Shop the collection
+                        <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg>
+                    </a>
+                    <a href="#categories" class="btn btn-outline">Browse categories</a>
+                </div>
+            </div>
+    
+            <div class="hero-visual">
+                <img class="hero-photo"
+                    src="https://images.unsplash.com/photo-1722357533644-9b20e356ba5f?auto=format&fit=crop&w=1000&q=70"
+                    alt="Modern wooden chair in a bright room" />
+                <div class="chip chip-1">
+                    <span class="chip-icon"><svg class="icon">
+                            <use href="#i-truck" />
+                        </svg></span>
+                    <span>Free delivery<br /><small>Orders over $100</small></span>
+                </div>
+                <div class="chip chip-2">
+                    <span class="chip-icon chip-icon-gold"><svg class="icon">
+                            <use href="#i-star" />
+                        </svg></span>
+                    <span>4.9 rating<br /><small>2,400+ reviews</small></span>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="container">
+        <h2 class="section-title">Shop by chair type</h2>
+        <div class="category-grid">
+          <a href="#products" class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&w=700&q=70" alt="White wooden armchair" loading="lazy" />
+            </div>
+            <div class="category-body">
+              <span class="category-icon"><svg class="icon"><use href="#i-sofa"/></svg></span>
+              <div>
+                <h3>Armchairs</h3>
+                <p>Soft, deep and easy to sit in</p>
+              </div>
+            </div>
+          </a>
+          <a href="#products" class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1572297794908-f2ee5a2930d6?auto=format&fit=crop&w=700&q=70" alt="Brown wooden dining chair" loading="lazy" />
+            </div>
+            <div class="category-body">
+              <span class="category-icon"><svg class="icon"><use href="#i-star"/></svg></span>
+              <div>
+                <h3>Dining chairs</h3>
+                <p>Solid wood, built for daily use</p>
+              </div>
+            </div>
+          </a>
+          <a href="#products" class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1636212644134-5867a3807ef9?auto=format&fit=crop&w=700&q=70" alt="Yellow accent chair" loading="lazy" />
+            </div>
+            <div class="category-body">
+              <span class="category-icon"><svg class="icon"><use href="#i-utensils"/></svg></span>
+              <div>
+                <h3>Accent chairs</h3>
+                <p>Bold colors for any corner</p>
+              </div>
+            </div>
+          </a>
+          <a href="#products" class="category">
+            <div class="category-image">
+              <img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?auto=format&fit=crop&w=700&q=70" alt="White leather lounge chair" loading="lazy" />
+            </div>
+            <div class="category-body">
+              <span class="category-icon"><svg class="icon"><use href="#i-bed"/></svg></span>
+              <div>
+                <h3>Lounge chairs</h3>
+                <p>Leather and linen, made to relax</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section section-tint" id="products">
+      <div class="container">
+        <h2 class="section-title">Featured products</h2>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=700&q=70" alt="Oak Dining Chair" loading="lazy" />
+              <span class="badge">New</span>
+            </div>
+            <div class="product-content">
+              <h3>Oak Dining Chair</h3>
+              <p class="price">$120</p>
+              <button type="button"><svg class="icon"><use href="#i-cart"/></svg> Add to cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1601392740426-907c7b028119?auto=format&fit=crop&w=700&q=70" alt="Floral Armchair" loading="lazy" />
+              <span class="badge">-20%</span>
+            </div>
+            <div class="product-content">
+              <h3>Floral Armchair</h3>
+              <p class="price">$210</p>
+              <button type="button"><svg class="icon"><use href="#i-cart"/></svg> Add to cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1561677978-583a8c7a4b43?auto=format&fit=crop&w=700&q=70" alt="Orange Lounge Chair" loading="lazy" />
+            </div>
+            <div class="product-content">
+              <h3>Orange Lounge Chair</h3>
+              <p class="price">$175</p>
+              <button type="button"><svg class="icon"><use href="#i-cart"/></svg> Add to cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1622147681210-d7da05b4a7d7?auto=format&fit=crop&w=700&q=70" alt="Studio Chair" loading="lazy" />
+              <span class="badge">New</span>
+            </div>
+            <div class="product-content">
+              <h3>Studio Chair</h3>
+              <p class="price">$95</p>
+              <button type="button"><svg class="icon"><use href="#i-cart"/></svg> Add to cart</button>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="loading" role="status">
+          <div class="spinner"></div>
+          <p>Loading more products...</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROMOTION -->
+    <section class="promotion" id="promotion">
+      <div class="container promo-inner">
+        <div class="promo-text">
+          <span class="promo-icon"><svg class="icon icon-lg"><use href="#i-tag"/></svg></span>
+          <div>
+            <h2>Autumn sale: 25% off dining chairs</h2>
+            <p>Use code <strong>MERKATO25</strong> at checkout. Ends Sunday.</p>
+          </div>
+        </div>
+        <a href="#products" class="btn btn-gold">Shop dining chairs
+          <svg class="icon"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+
+
+     <!-- NEWSLETTER -->
+    <section class="section section-tint" id="newsletter">
+      <div class="container newsletter">
+        <span class="newsletter-icon"><svg class="icon icon-lg"><use href="#i-mail"/></svg></span>
+        <h2 class="section-title">Get new arrivals first</h2>
+        <p>One email a week. Unsubscribe any time.</p>
+        <form class="newsletter-form" onsubmit="return false">
+          <label for="email" class="visually-hidden">Email address</label>
+          <input id="email" class="input" type="email" placeholder="you@example.com" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+
+   </main>
+
+     <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="logo logo-light">Merkato</a>
+        <p>Solid wood chairs for everyday rooms.</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#promotion">Sale</a>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <a href="#">Delivery</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Merkato. Built for the CSS Animation Master Project.</p>
+  </footer>
+
+</body>
+</html>

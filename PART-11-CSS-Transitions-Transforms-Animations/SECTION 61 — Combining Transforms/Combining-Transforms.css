@@ -1,0 +1,26 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+    background: #2563eb;
+    transition: transform 0.5s ease;
+    transform-origin: bottom right;
+}
+
+.box:hover {
+    transform: translate(20px, 50px) scale(1.1) rotate(20deg) skew(20deg);
+}
