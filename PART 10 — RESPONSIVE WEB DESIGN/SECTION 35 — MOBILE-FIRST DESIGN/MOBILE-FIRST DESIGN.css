@@ -1,0 +1,51 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef1f6;
+}
+
+
+.container {
+        width: 90%;
+        background: #1d7874;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+        margin-top: 20px;
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+
+/* 
+    this  means if the screen size
+    is less than 768px
+*/
+@media (min-width: 768px) {
+    .container {
+        width: 100%;
+        background:#08e7dc;
+    }
+}
+
+@media (max-width: 768px) {
+    .list {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+
+}
