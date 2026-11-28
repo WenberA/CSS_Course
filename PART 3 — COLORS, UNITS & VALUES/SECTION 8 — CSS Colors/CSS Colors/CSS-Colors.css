@@ -1,0 +1,55 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.color-box {
+    width: 300px;
+    height: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/*1. Hex color code  */
+.color-box {
+    color: #dd0d0d;
+    background-color: #07ca11;
+}
+
+/* 2.RGB color code */
+
+.color-box {
+    color:rgb(23,56, 78);
+    background-color: rgb(255, 0, 0);
+}
+
+/* 3. RGBA color code */
+
+.color-box {
+    color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(0, 0, 255, 0.5);
+}
+
+/* 4. HSL color code */
+.color-box {
+    color:hsl(120,67%,45%);
+    background-color: hsl(276, 90%, 45%);
+}
+
+.color-box{
+    background-color:yellow;
+}
