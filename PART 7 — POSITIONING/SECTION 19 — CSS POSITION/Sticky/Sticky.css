@@ -1,0 +1,47 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   background: #f0f0f0;
+}
+
+
+.box {
+    width: 200px;
+    padding: 20px;
+    margin: 20px;
+    color: #fff;
+    background: #0a6dee;
+    position: sticky;
+    top: 20px;
+    left: 70px;
+}
+
+
+  /* ---------- 5. STICKY ---------- */
+  .sticky-demo {
+    height: 300px;
+    overflow-y: scroll;
+    border: 2px dashed #b7c1d4;
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 16px;
+  }
+
+  .sticky-demo .box.alt {
+    position: sticky;
+    top: 20px;
+  }
+
+  .filler {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    color: #4a5568;
+    font-size: 13px;
+  }
+

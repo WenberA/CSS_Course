@@ -1,0 +1,86 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   background: #eebd0d;
+}
+
+.container {
+    width: 200px;
+    height: 200px;
+    background: #f46363;
+    border: 1px solid #000;
+    margin: 20px auto;
+    padding: 20px;
+    color: #fff;
+    overflow: auto;
+
+}
+
+
+/* ---------- 1. STATIC (the default) ---------- */
+.static-demo .box {
+    position: static;
+    /* static = default position for every element.
+       top/left/right/bottom have NO effect on a static element.
+       Boxes just sit in normal document flow, one after another. */
+}
+
+
+/* ---------- 2. RELATIVE ---------- */
+.relative-demo .box.alt {
+    position: relative;
+    /* relative = element stays in normal flow (still takes up its
+       original space) but is then shifted from where it WOULD be,
+       using top/left/right/bottom. */
+    top: 20px;
+    left: 30px;
+}
+
+
+/* ---------- 3. ABSOLUTE ---------- */
+.absolute-demo .box.alt {
+    position: absolute;
+    /* absolute = removed from normal flow entirely (other boxes act
+       like it isn't there). It's positioned relative to the nearest
+       ANCESTOR that has position:relative/absolute/fixed — here,
+       that's .stage above. */
+    top: 16px;
+    right: 16px;
+}
+
+
+/* ---------- 4. FIXED ---------- */
+.fixed-demo-btn {
+    position: fixed;
+    /* fixed = positioned relative to the BROWSER WINDOW, not the page.
+       It stays in the same spot even when you scroll. Try scrolling
+       this page and watch it stay put. */
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+
+/* ---------- 5. STICKY ---------- */
+.sticky-demo {
+    height: 300px;
+    overflow-y: scroll;
+    border: 2px dashed #b7c1d4;
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 16px;
+}
+
+.sticky-demo .box.alt {
+    position: sticky;
+    /* sticky = acts like "relative" until you scroll past a threshold
+       (top: 0 here), then it "sticks" like "fixed" — but only within
+       its parent container's boundaries. Scroll the box below. */
+    top: 0;
+}
+
